@@ -62,7 +62,7 @@ body {
   margin-right: 80px;
   font-family: "Actor", sans-serif;
 }
-@media (max-width: 768px) {
+@media (max-width: 1440px) {
   .hero .nav .logo {
     font-family: "Baloo 2", sans-serif;
     font-weight: 800;
