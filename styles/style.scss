@@ -1,0 +1,119 @@
+$screen-tablet: 768px;
+$screen-mobile: 320px;
+$screen-web: 1440px;
+
+body {
+  background-color: black;
+  color: white;
+  padding: 60px;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+
+  @media (min-width: $screen-tablet) and (max-width: $screen-web) {
+    padding: 34px 76px;
+  }
+
+  @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
+    padding: 12px 30px;
+  }
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  @media (min-width: $screen-tablet) {
+    justify-content: space-between;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 184px;
+    width: 100%;
+
+    @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
+      justify-content: flex-start;
+      margin-bottom: 104px;
+    }
+
+    ul {
+      font-family: "Source Code Pro", monospace;
+      font-size: 16px;
+      max-width: 268px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      li {
+        margin-right: 10px;
+      }
+      @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
+        display: none;
+      }
+    }
+    .logo {
+      font-size: 24px;
+      margin-right: 80px;
+      font-family: "Actor", sans-serif;
+      @media (max-width: $screen-tablet) {
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+      }
+    }
+  }
+
+  .midlebody {
+    max-width: 410px;
+    width: 100%;
+    h1 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 500;
+      font-size: 84px;
+      margin-bottom: 44px;
+    }
+    p {
+      font-size: 22px;
+      line-height: 18px;
+      font-family: "Actor", sans-serif;
+    }
+
+    @media (min-width: $screen-tablet) and (max-width: $screen-web) {
+      text-align: center;
+
+      h1 {
+        font-size: 72px;
+        margin-bottom: 24px;
+      }
+      p {
+        font-size: 22px;
+        margin-bottom: 44px;
+      }
+    }
+
+    @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
+      text-align: center;
+      h1 {
+        font-size: 36px;
+        margin-bottom: 16px;
+      }
+      p {
+        font-size: 12px;
+        margin-bottom: 24px;
+      }
+    }
+  }
+
+  .cover {
+    max-width: 617px;
+    width: 100%;
+
+    @media (min-width: $screen-web) {
+      opacity: 50%;
+    }
+  }
+}
