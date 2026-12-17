@@ -35,10 +35,28 @@ body {
     justify-content: center;
     margin-bottom: 184px;
     width: 100%;
+    position: relative;
 
-    @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
-      justify-content: flex-start;
-      margin-bottom: 104px;
+    .logo {
+      font-size: 24px;
+      margin-right: 80px;
+      font-family: "Actor", sans-serif;
+
+      @media (max-width: $screen-web) {
+        font-family: "Baloo 2", sans-serif;
+        font-weight: 800;
+      }
+    }
+
+    #menu-toggle {
+      display: none;
+    }
+
+    .menu-icon {
+      display: none;
+      color: white;
+      font-size: 28px;
+      cursor: pointer;
     }
 
     ul {
@@ -51,18 +69,56 @@ body {
 
       li {
         margin-right: 10px;
-      }
-      @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
-        display: none;
+
+        a {
+          color: white;
+          text-decoration: none;
+
+          &:link,
+          &:visited,
+          &:active {
+            color: white;
+          }
+
+          &:hover {
+            color: #999;
+          }
+        }
       }
     }
-    .logo {
-      font-size: 24px;
-      margin-right: 80px;
-      font-family: "Actor", sans-serif;
-      @media (max-width: $screen-web) {
-        font-family: "Baloo 2", sans-serif;
-        font-weight: 800;
+
+    @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
+      justify-content: space-between;
+      margin-bottom: 104px;
+
+      .logo {
+        margin-right: 0;
+      }
+
+      .menu-icon {
+        display: block;
+        margin-left: auto;
+      }
+
+      ul {
+        display: none;
+        position: absolute;
+        top: 45px;
+        right: 0;
+        flex-direction: column;
+        gap: 20px;
+        background-color: #222;
+        padding: 20px;
+        width: 180px;
+        z-index: 10;
+
+        li {
+          margin-right: 0;
+        }
+      }
+
+      #menu-toggle:checked ~ ul {
+        display: flex;
       }
     }
   }
@@ -70,12 +126,14 @@ body {
   .midlebody {
     max-width: 410px;
     width: 100%;
+
     h1 {
       font-family: "Poppins", sans-serif;
       font-weight: 500;
       font-size: 84px;
       margin-bottom: 44px;
     }
+
     p {
       font-size: 22px;
       line-height: 18px;
@@ -89,6 +147,7 @@ body {
         font-size: 72px;
         margin-bottom: 24px;
       }
+
       p {
         font-size: 22px;
         margin-bottom: 44px;
@@ -97,10 +156,12 @@ body {
 
     @media (min-width: $screen-mobile) and (max-width: $screen-tablet) {
       text-align: center;
+
       h1 {
         font-size: 36px;
         margin-bottom: 16px;
       }
+
       p {
         font-size: 12px;
         margin-bottom: 24px;

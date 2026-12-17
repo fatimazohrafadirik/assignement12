@@ -34,12 +34,27 @@ body {
   justify-content: center;
   margin-bottom: 184px;
   width: 100%;
+  position: relative;
 }
-@media (min-width: 320px) and (max-width: 768px) {
-  .hero .nav {
-    justify-content: flex-start;
-    margin-bottom: 104px;
+.hero .nav .logo {
+  font-size: 24px;
+  margin-right: 80px;
+  font-family: "Actor", sans-serif;
+}
+@media (max-width: 1440px) {
+  .hero .nav .logo {
+    font-family: "Baloo 2", sans-serif;
+    font-weight: 800;
   }
+}
+.hero .nav #menu-toggle {
+  display: none;
+}
+.hero .nav .menu-icon {
+  display: none;
+  color: white;
+  font-size: 28px;
+  cursor: pointer;
 }
 .hero .nav ul {
   font-family: "Source Code Pro", monospace;
@@ -52,20 +67,45 @@ body {
 .hero .nav ul li {
   margin-right: 10px;
 }
+.hero .nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+.hero .nav ul li a:link, .hero .nav ul li a:visited, .hero .nav ul li a:active {
+  color: white;
+}
+.hero .nav ul li a:hover {
+  color: #999;
+}
 @media (min-width: 320px) and (max-width: 768px) {
+  .hero .nav {
+    justify-content: space-between;
+    margin-bottom: 104px;
+  }
+  .hero .nav .logo {
+    margin-right: 0;
+  }
+  .hero .nav .menu-icon {
+    display: block;
+    margin-left: auto;
+  }
   .hero .nav ul {
     display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    flex-direction: column;
+    gap: 20px;
+    background-color: #222;
+    padding: 20px;
+    width: 180px;
+    z-index: 10;
   }
-}
-.hero .nav .logo {
-  font-size: 24px;
-  margin-right: 80px;
-  font-family: "Actor", sans-serif;
-}
-@media (max-width: 1440px) {
-  .hero .nav .logo {
-    font-family: "Baloo 2", sans-serif;
-    font-weight: 800;
+  .hero .nav ul li {
+    margin-right: 0;
+  }
+  .hero .nav #menu-toggle:checked ~ ul {
+    display: flex;
   }
 }
 .hero .midlebody {
